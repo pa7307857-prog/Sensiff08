@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sensi FF 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1f7;
+        --bg-2: #e2e8f2;
+        --panel: #ffffff;
+        --panel-2: #f4f7fc;
+        --ink: #131a26;
+        --muted: #5b6a7f;
+        --line: #d5dde9;
+        --accent: #e65100;
+        --accent-2: #ff8f00;
+        --accent-ink: #ffffff;
+        --cyan: #0277bd;
+        --good: #1b8a4b;
+        --track: #d9e1ec;
+        --shadow: 0 10px 30px rgba(19, 26, 38, .10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0e15;
+          --bg-2: #0e1420;
+          --panel: #131b29;
+          --panel-2: #182233;
+          --ink: #eef3fb;
+          --muted: #94a5bc;
+          --line: #243248;
+          --accent: #ff6a00;
+          --accent-2: #ffb300;
+          --accent-ink: #1a0e00;
+          --cyan: #29b6f6;
+          --good: #3ddc84;
+          --track: #26344c;
+          --shadow: 0 14px 36px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(900px 420px at 85% -80px, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+          radial-gradient(700px 380px at -10% 240px, color-mix(in srgb, var(--cyan) 12%, transparent), transparent 60%),
+          linear-gradient(180deg, var(--bg), var(--bg-2));
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color: transparent;
+      }
+      button, select, input { font: inherit; }
+      button { cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      h1, h2, h3, .display { font-family: "Chakra Petch", "Barlow", system-ui, sans-serif; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 56px; }
+
+      /* ---------- nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 40;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in {
+        max-width: 1080px; margin: 0 auto; padding: 10px 16px;
+        display: flex; gap: 8px; align-items: center; overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-in::-webkit-scrollbar { display: none; }
+      .nav .brand {
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; letter-spacing: .04em;
+        white-space: nowrap; margin-right: 6px; display: flex; align-items: center; gap: 8px;
+      }
+      .nav .brand svg { color: var(--accent); flex: none; }
+      .nav a {
+        color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem;
+        padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--panel); white-space: nowrap; display: inline-flex; align-items: center;
+        min-height: 36px;
+      }
+      .nav a:hover, .nav a:focus-visible { color: var(--ink); border-color: var(--accent); }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; padding: 34px 0 8px; overflow: hidden; }
+      .hero .crosshair {
+        position: absolute; right: -30px; top: -10px; width: 220px; height: 220px;
+        color: var(--accent); opacity: .16; pointer-events: none;
+        animation: spin 46s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .hero h1 {
+        margin: 0; font-size: clamp(2rem, 6.5vw, 3.4rem); line-height: 1.04;
+        letter-spacing: .01em; max-width: 14ch; text-transform: uppercase;
+      }
+      .hero h1 .hl { color: var(--accent); }
+      .hero p { margin: 14px 0 0; color: var(--muted); font-size: 1.08rem; max-width: 56ch; line-height: 1.5; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .chip {
+        font-size: .85rem; font-weight: 700; letter-spacing: .03em;
+        padding: 6px 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+      }
+      .chip b { color: var(--accent); }
+
+      /* ---------- sections / cards ---------- */
+      section { margin-top: 34px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head h2 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.8rem); text-transform: uppercase; letter-spacing: .02em; }
+      .sec-head .num { color: var(--accent); font-family: "Chakra Petch", sans-serif; font-weight: 700; }
+      .sec-sub { margin: 0 0 16px; color: var(--muted); line-height: 1.5; max-width: 62ch; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+      }
+      .label {
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: .82rem;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+        margin: 22px 0 10px;
+      }
+      .label:first-child { margin-top: 0; }
+
+      /* ---------- option pickers ---------- */
+      .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
+      .mode {
+        text-align: left; border: 1.5px solid var(--line); background: var(--panel-2);
+        color: var(--ink); border-radius: 14px; padding: 14px; min-height: 92px;
+        display: flex; flex-direction: column; gap: 4px; transition: border-color .15s, transform .15s;
+      }
+      .mode svg { color: var(--muted); }
+      .mode .m-name { font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.02rem; line-height: 1.15; }
+      .mode .m-desc { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+      .mode:hover { border-color: var(--accent-2); }
+      .mode[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), var(--panel-2));
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .mode[aria-pressed="true"] svg { color: var(--accent); }
+
+      .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+      .seg button {
+        border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 999px; padding: 9px 16px; font-weight: 600; min-height: 40px;
+        transition: border-color .15s, background .15s;
+      }
+      .seg button:hover { border-color: var(--accent-2); }
+      .seg button[aria-pressed="true"] {
+        background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+      }
+
+      .dpi-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .dpi-row output {
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.25rem;
+        min-width: 92px; text-align: center; padding: 6px 10px;
+        border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2);
+      }
+      .hint { color: var(--muted); font-size: .9rem; line-height: 1.45; margin: 8px 0 0; }
+
+      input[type="range"] {
+        -webkit-appearance: none; appearance: none; flex: 1 1 180px; height: 36px;
+        background: transparent; cursor: pointer; margin: 0;
+      }
+      input[type="range"]::-webkit-slider-runnable-track {
+        height: 8px; border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent) var(--fill, 50%), var(--track) var(--fill, 50%));
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--panel); border: 3px solid var(--accent); margin-top: -9px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.25);
+      }
+      input[type="range"]::-moz-range-track { height: 8px; border-radius: 99px; background: var(--track); }
+      input[type="range"]::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--accent); }
+      input[type="range"]::-moz-range-thumb {
+        width: 20px; height: 20px; border-radius: 50%;
+        background: var(--panel); border: 3px solid var(--accent);
+      }
+      input[type="range"]:disabled { opacity: .4; cursor: not-allowed; }
+
+      .generate {
+        width: 100%; margin-top: 26px; border: 0; border-radius: 14px;
+        padding: 17px 20px; min-height: 58px;
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.22rem;
+        letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink);
+        background: linear-gradient(92deg, var(--accent), var(--accent-2));
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 42%, transparent);
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        transition: transform .12s, filter .12s;
+      }
+      .generate:hover { filter: brightness(1.07); }
+      .generate:active { transform: scale(.985); }
+
+      /* ---------- result ---------- */
+      .result-head {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        margin: 28px 0 4px; padding-top: 22px; border-top: 1px dashed var(--line);
+      }
+      .result-head h3 { margin: 0; font-size: 1.3rem; text-transform: uppercase; }
+      .result-head .tag {
+        font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 4px 11px;
+      }
+      .tip {
+        margin: 12px 0 4px; padding: 13px 15px; border-radius: 12px; line-height: 1.5;
+        background: color-mix(in srgb, var(--cyan) 10%, var(--panel));
+        border: 1px solid color-mix(in srgb, var(--cyan) 34%, var(--line));
+        font-size: .97rem;
+      }
+      .tip b { color: var(--cyan); }
+
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-top: 12px; }
+      .field { padding: 10px 0 4px; border-bottom: 1px solid var(--line); }
+      .field-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .field .f-name { font-weight: 700; font-size: 1.02rem; }
+      .field .f-desc { color: var(--muted); font-size: .83rem; }
+      .field .f-val {
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.55rem;
+        color: var(--accent); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums;
+      }
+      .field-ctl { display: flex; align-items: center; gap: 6px; }
+      .step {
+        flex: none; width: 38px; height: 38px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+        font-size: 1.2rem; font-weight: 700; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .step:hover { border-color: var(--accent); color: var(--accent); }
+
+      .extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+      .extra {
+        border: 1px solid var(--line); background: var(--panel-2); border-radius: 14px;
+        padding: 14px; text-align: center;
+      }
+      .extra .e-name { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .extra .e-val { font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.7rem; margin-top: 2px; }
+      .extra .e-sub { color: var(--muted); font-size: .84rem; }
+
+      .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; margin-top: 20px; }
+      .meter .m-top { display: flex; justify-content: space-between; font-weight: 600; font-size: .93rem; margin-bottom: 6px; }
+      .meter .m-top span:last-child { font-family: "Chakra Petch", sans-serif; color: var(--accent); }
+      .bar { height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
+      .bar i {
+        display: block; height: 100%; border-radius: 99px; width: 0;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width .6s cubic-bezier(.2,.8,.25,1);
+      }
+
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 12px; padding: 12px 18px; font-weight: 700; min-height: 48px;
+        display: inline-flex; align-items: center; gap: 8px; flex: 1 1 150px; justify-content: center;
+        transition: border-color .15s, background .15s;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { filter: brightness(1.07); }
+
+      /* ---------- presets ---------- */
+      .presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+      .preset {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      .preset h3 { margin: 0; font-size: 1.12rem; text-transform: uppercase; }
+      .preset .p-desc { color: var(--muted); font-size: .92rem; line-height: 1.45; margin: 6px 0 12px; }
+      .preset dl {
+        margin: 0 0 16px; display: grid; grid-template-columns: 1fr auto; gap: 5px 12px;
+        font-size: .94rem;
+      }
+      .preset dt { color: var(--muted); }
+      .preset dd { margin: 0; font-family: "Chakra Petch", sans-serif; font-weight: 700; text-align: right; }
+      .preset .btn { margin-top: auto; flex: none; width: 100%; }
+
+      /* ---------- diagnosis ---------- */
+      .diag { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+      .diag button {
+        text-align: left; border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 14px; padding: 15px; min-height: 76px;
+      }
+      .diag button:hover { border-color: var(--accent); }
+      .diag .d-title { font-weight: 700; display: block; margin-bottom: 3px; }
+      .diag .d-fix { color: var(--muted); font-size: .88rem; line-height: 1.4; display: block; }
+      .diag-msg {
+        margin-top: 14px; padding: 13px 15px; border-radius: 12px; line-height: 1.5; display: none;
+        background: color-mix(in srgb, var(--good) 12%, var(--panel));
+        border: 1px solid color-mix(in srgb, var(--good) 40%, var(--line));
+      }
+      .diag-msg.show { display: block; }
+
+      /* ---------- trainer ---------- */
+      .trainer-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .tstat {
+        flex: 1 1 110px; text-align: center; border: 1px solid var(--line);
+        background: var(--panel-2); border-radius: 12px; padding: 10px 6px;
+      }
+      .tstat .t-name { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .tstat .t-val { font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.35rem; }
+      .arena {
+        position: relative; height: 340px; border-radius: 14px; overflow: hidden;
+        border: 1px solid var(--line); touch-action: manipulation; user-select: none;
+        background:
+          linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+          linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+          var(--panel-2);
+        background-size: 44px 44px, 44px 44px, auto;
+      }
+      .arena .center-mark {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        color: var(--muted); opacity: .5; pointer-events: none;
+      }
+      .target {
+        position: absolute; border-radius: 50%; border: 0; padding: 0; min-height: 0;
+        background:
+          radial-gradient(circle, #fff 0 18%, var(--accent) 19% 42%, #fff 43% 62%, var(--accent) 63% 100%);
+        box-shadow: 0 6px 18px rgba(0,0,0,.35);
+        transform: translate(-50%, -50%);
+      }
+      .arena-overlay {
+        position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px; text-align: center;
+        padding: 20px; background: color-mix(in srgb, var(--panel) 72%, transparent);
+        backdrop-filter: blur(3px);
+      }
+      .arena-overlay[hidden] { display: none; }
+      .arena-overlay .big { font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.5rem; text-transform: uppercase; }
+      .arena-overlay p { margin: 0; color: var(--muted); max-width: 42ch; line-height: 1.5; }
+      .arena-overlay .btn { flex: none; min-width: 200px; }
+
+      /* ---------- favorites ---------- */
+      .fav-list { display: grid; gap: 10px; }
+      .fav {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        border: 1px solid var(--line); background: var(--panel-2);
+        border-radius: 14px; padding: 14px 16px;
+      }
+      .fav .fav-main { flex: 1 1 200px; min-width: 0; }
+      .fav .fav-name { font-weight: 700; font-family: "Chakra Petch", sans-serif; }
+      .fav .fav-vals { color: var(--muted); font-size: .9rem; margin-top: 2px; line-height: 1.45; }
+      .fav .btn { flex: none; padding: 9px 14px; min-height: 42px; }
+      .empty { color: var(--muted); line-height: 1.55; margin: 0; }
+
+      /* ---------- tips ---------- */
+      .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+      .tip-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+      .tip-card .step-n {
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; color: var(--accent);
+        font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+      }
+      .tip-card h3 { margin: 6px 0 8px; font-size: 1.1rem; }
+      .tip-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .96rem; }
+
+      footer { margin-top: 44px; color: var(--muted); font-size: .9rem; line-height: 1.6; text-align: center; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 80px); z-index: 60; max-width: calc(100vw - 32px);
+        background: var(--ink); color: var(--bg); font-weight: 700;
+        padding: 13px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0,0,0,.35);
+        opacity: 0; pointer-events: none; transition: transform .3s, opacity .3s; text-align: center;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+      @media (max-width: 640px) {
+        .nav-in { flex-wrap: wrap; overflow-x: visible; }
+        .nav a { padding: 7px 11px; font-size: .88rem; }
+        section { scroll-margin-top: 104px; }
+        .fields { grid-template-columns: 1fr; }
+        .modes { grid-template-columns: 1fr 1fr; }
+        .card { padding: 16px; }
+        .arena { height: 300px; }
+        .hero .crosshair { width: 150px; height: 150px; right: -46px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .hero .crosshair { animation: none; }
+        .bar i, .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Seções do app">
+      <div class="nav-in">
+        <span class="brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>
+          SENSI FF 2026
+        </span>
+        <a href="#gerador">Gerador</a>
+        <a href="#prontas">Prontas</a>
+        <a href="#ajuste">Ajuste</a>
+        <a href="#treino">Treino</a>
+        <a href="#favoritas">Favoritas</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <header class="hero">
+        <svg class="crosshair" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="18"/>
+          <path d="M50 2v26M50 72v26M2 50h26M72 50h26"/>
+        </svg>
+        <h1>Sensi perfeita pra <span class="hl">subir capa</span></h1>
+        <p>Gere a sensibilidade ideal pro seu modo de jogo: apostado 1v4, ranqueada, CS ranqueado, UMP, Desert Eagle ou Doze. Ajuste, copie e cole direto no jogo.</p>
+        <div class="chips">
+          <span class="chip"><b>2026</b> atualizada</span>
+          <span class="chip">Escala <b>0–200</b></span>
+          <span class="chip"><b>Android</b> e <b>iPhone</b></span>
+          <span class="chip">DPI + botão de atirar</span>
+        </div>
+      </header>
+
+      <!-- ============ GERADOR ============ -->
+      <section id="gerador">
+        <div class="sec-head"><span class="num">01</span><h2>Gerador de sensi</h2></div>
+        <p class="sec-sub">Escolha o modo, o estilo e o aparelho. O gerador monta os valores na faixa certa pra cada situação — depois é só refinar nos controles.</p>
+
+        <div class="card">
+          <p class="label" id="lbl-modo">Modo de jogo</p>
+          <div class="modes" id="modes" role="group" aria-labelledby="lbl-modo"></div>
+
+          <p class="label" id="lbl-estilo">Estilo de mira</p>
+          <div class="seg" id="styles" role="group" aria-labelledby="lbl-estilo"></div>
+
+          <p class="label" id="lbl-aparelho">Aparelho</p>
+          <div class="seg" id="devices" role="group" aria-labelledby="lbl-aparelho"></div>
+
+          <p class="label" id="lbl-dpi">Seu DPI (Android)</p>
+          <div class="dpi-row">
+            <input type="range" id="dpiInput" min="400" max="960" step="10" value="700" aria-labelledby="lbl-dpi" />
+            <output id="dpiOutput" for="dpiInput">700</output>
+          </div>
+          <p class="hint" id="dpiHint">Quanto maior o DPI, menor a sensi que você precisa. O gerador compensa isso automaticamente. No iPhone o DPI não existe, então esse controle fica desligado.</p>
+
+          <button class="generate" id="generateBtn" type="button">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" stroke-linejoin="round"/></svg>
+            Gerar sensi
+          </button>
+
+          <div class="result-head">
+            <h3 id="resultTitle">Sua sensi</h3>
+            <span class="tag" id="resultTag">Apostado 1v4</span>
+          </div>
+          <p class="tip" id="modeTip"></p>
+
+          <div class="fields" id="fields"></div>
+
+          <div class="extras" id="extras"></div>
+
+          <div class="meters" id="meters" aria-label="Resumo da sensi"></div>
+
+          <div class="actions">
+            <button class="btn primary" id="copyBtn" type="button">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar sensi
+            </button>
+            <button class="btn" id="againBtn" type="button">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+              Gerar outra
+            </button>
+            <button class="btn" id="favBtn" type="button">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.4 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
+              Salvar favorita
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRONTAS ============ -->
+      <section id="prontas">
+        <div class="sec-head"><span class="num">02</span><h2>Sensis prontas</h2></div>
+        <p class="sec-sub">Combinações testadas pra cada modo. Toque em “Usar essa” pra carregar no gerador e ajustar do seu jeito.</p>
+        <div class="presets" id="presets"></div>
+      </section>
+
+      <!-- ============ AJUSTE FINO ============ -->
+      <section id="ajuste">
+        <div class="sec-head"><span class="num">03</span><h2>Ajuste fino</h2></div>
+        <p class="sec-sub">Testou no treino e algo tá errado? Toque no problema que o app corrige os valores da sensi atual pra você.</p>
+        <div class="card">
+          <div class="diag" id="diag"></div>
+          <p class="diag-msg" id="diagMsg" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ TREINO ============ -->
+      <section id="treino">
+        <div class="sec-head"><span class="num">04</span><h2>Treino de capa</h2></div>
+        <p class="sec-sub">Acerte 20 alvos o mais rápido que conseguir. É o mesmo reflexo de puxar a mira pra cabeça: precisão e velocidade juntas.</p>
+        <div class="card">
+          <div class="trainer-stats">
+            <div class="tstat"><div class="t-name">Alvos</div><div class="t-val" id="tHits">0/20</div></div>
+            <div class="tstat"><div class="t-name">Tempo</div><div class="t-val" id="tTime">0,0s</div></div>
+            <div class="tstat"><div class="t-name">Erros</div><div class="t-val" id="tMiss">0</div></div>
+            <div class="tstat"><div class="t-name">Recorde</div><div class="t-val" id="tBest">—</div></div>
+          </div>
+          <div class="arena" id="arena">
+            <svg class="center-mark" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>
+            <div class="arena-overlay" id="arenaOverlay">
+              <div class="big" id="overlayTitle">Pronto pra treinar?</div>
+              <p id="overlayText">O alvo aparece em lugares aleatórios. Toque nele 20 vezes sem errar o fundo.</p>
+              <button class="btn primary" id="startTrainBtn" type="button">Começar treino</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAVORITAS ============ -->
+      <section id="favoritas">
+        <div class="sec-head"><span class="num">05</span><h2>Minhas favoritas</h2></div>
+        <p class="sec-sub">Sensibilidades que você salvou nesta sessão. Carregue, copie ou apague quando quiser.</p>
+        <div class="card">
+          <div class="fav-list" id="favList"></div>
+        </div>
+      </section>
+
+      <!-- ============ DICAS ============ -->
+      <section id="dicas">
+        <div class="sec-head"><span class="num">06</span><h2>Como puxar capa</h2></div>
+        <p class="sec-sub">Sensi boa ajuda, mas a técnica do drag é o que decide. Segue o passo a passo:</p>
+        <div class="tips">
+          <article class="tip-card">
+            <div class="step-n">Passo 1</div>
+            <h3>Mira no peito</h3>
+            <p>Comece mirando no peito do inimigo, nunca nos pés. Assim o caminho até a cabeça é curto e o drag fica fácil de controlar.</p>
+          </article>
+          <article class="tip-card">
+            <div class="step-n">Passo 2</div>
+            <h3>Arraste pra cima</h3>
+            <p>Ao atirar, arraste o botão de atirar pra cima com firmeza, em linha reta. Com UMP e Desert Eagle, um arrasto curto e rápido já sobe pro capa.</p>
+          </article>
+          <article class="tip-card">
+            <div class="step-n">Passo 3</div>
+            <h3>Solte na hora certa</h3>
+            <p>Quando a mira encostar na cabeça, solte o botão. Segurar demais faz a mira passar por cima e você perde o capa.</p>
+          </article>
+          <article class="tip-card">
+            <div class="step-n">Passo 4</div>
+            <h3>Treine 10 minutos</h3>
+            <p>Use o campo de treinamento todo dia antes de jogar. Ajuste a sensi de 3 em 3 pontos até o drag parar exatamente na cabeça.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        Sensi é ponto de partida: cada dedo e cada aparelho respondem de um jeito.<br />
+        Gere, teste no treino, ajuste fino e só depois entre na partida valendo.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+
+      /* ================= dados ================= */
+      var FIELDS = [
+        { key: "geral",   name: "Geral",          desc: "Movimento da câmera" },
+        { key: "red",     name: "Red Dot",        desc: "Mira de ponto vermelho" },
+        { key: "mira2",   name: "Mira 2x",        desc: "Escopo de 2 aumentos" },
+        { key: "mira4",   name: "Mira 4x",        desc: "Escopo de 4 aumentos" },
+        { key: "awm",     name: "Mira Sniper",    desc: "AWM e snipers" },
+        { key: "olha",    name: "Olhadinha",      desc: "Câmera livre / botão de olhar" }
+      ];
+
+      var ICONS = {
+        bolt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" stroke-linejoin="round"/></svg>',
+        trophy: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8 21h8M10 18h4l.5 3h-5L10 18z"/></svg>',
+        shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+        spray: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><path d="M10 5l9-2M10 12h11M10 19l9 2"/></svg>',
+        target: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+        cross: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>'
+      };
+
+      var MODES = {
+        apostado: {
+          name: "Apostado 1v4", icon: "bolt",
+          desc: "X1 e 1v4 valendo: sensi alta pra virar rápido e grudar capa.",
+          ranges: { geral: [186, 200], red: [176, 196], mira2: [166, 190], mira4: [150, 180], awm: [92, 132], olha: [162, 192] },
+          dpi: [700, 960], botao: [42, 54],
+          tip: "<b>Dica do apostado:</b> sensi alta + botão de atirar menor = drag curto e capa rápido no X1. Se passar da cabeça, baixe a Geral de 3 em 3."
+        },
+        ranqueada: {
+          name: "Ranqueada", icon: "trophy",
+          desc: "BR ranqueado: equilíbrio entre capa, controle e distância.",
+          ranges: { geral: [164, 190], red: [158, 184], mira2: [148, 174], mira4: [132, 164], awm: [80, 120], olha: [140, 174] },
+          dpi: [600, 850], botao: [48, 62],
+          tip: "<b>Dica da ranqueada:</b> aqui você atira de longe também. Mira 4x um pouco menor evita a mira trepidando no spray a distância."
+        },
+        cs: {
+          name: "CS Ranqueado", icon: "shield",
+          desc: "Contra Squad: rounds curtos, rush e capa de perto.",
+          ranges: { geral: [176, 198], red: [170, 195], mira2: [160, 186], mira4: [144, 174], awm: [86, 126], olha: [150, 186] },
+          dpi: [650, 900], botao: [44, 58],
+          tip: "<b>Dica do CS:</b> olhadinha alta ajuda a checar os cantos antes de rushar. Combine com o botão de atirar em torno de 50%."
+        },
+        ump: {
+          name: "UMP", icon: "spray",
+          desc: "Sensi máxima pra UMP: spray grudado e capa fácil.",
+          ranges: { geral: [190, 200], red: [184, 200], mira2: [174, 196], mira4: [158, 186], awm: [100, 140], olha: [170, 196] },
+          dpi: [750, 960], botao: [40, 52],
+          tip: "<b>Dica da UMP:</b> ela já tem pouco recuo, então a sensi pode ir no talo. Arraste pra cima sem medo que o spray sobe direto pra cabeça."
+        },
+        desert: {
+          name: "Desert Eagle", icon: "target",
+          desc: "Um tiro, um capa: precisão e drag certeiro com a Desert.",
+          ranges: { geral: [180, 200], red: [174, 198], mira2: [164, 190], mira4: [148, 180], awm: [94, 134], olha: [160, 190] },
+          dpi: [700, 920], botao: [38, 50],
+          tip: "<b>Dica da Desert:</b> botão de atirar pequeno (perto de 44%) deixa o drag mais curto. Mire no pescoço e puxe pra cima num movimento só."
+        },
+        doze: {
+          name: "Doze (M1887)", icon: "spray",
+          desc: "Escopeta de perto: sensi alta pra grudar o tiro e dar capa.",
+          ranges: { geral: [188, 200], red: [182, 200], mira2: [172, 194], mira4: [156, 184], awm: [98, 138], olha: [168, 194] },
+          dpi: [750, 960], botao: [40, 52],
+          tip: "<b>Dica da Doze:</b> de perto, arraste o botão pra cima e solte rápido. Sensi alta + botão pequeno faz o tiro colar na cabeça sem passar."
+        },
+        capa: {
+          name: "Só Capa", icon: "cross",
+          desc: "Pra quem só quer headshot: tudo no máximo, sem dó.",
+          ranges: { geral: [192, 200], red: [188, 200], mira2: [180, 198], mira4: [164, 190], awm: [104, 144], olha: [176, 200] },
+          dpi: [800, 960], botao: [38, 50],
+          tip: "<b>Dica do só capa:</b> sensi no talo exige dedo leve. Treine o drag curto no campo de treinamento antes de levar pra partida."
+        }
+      };
+
+      var STYLES = {
+        capa:       { name: "Só capa",    mod: { geral: 8,  red: 8,   mira2: 5,   mira4: 3,   awm: 0,  olha: 4,  botao: -4 } },
+        equilibrado:{ name: "Equilibrado",mod: { geral: 0,  red: 0,   mira2: 0,   mira4: 0,   awm: 0,  olha: 0,  botao: 0 } },
+        rush:       { name: "Rush rápido",mod: { geral: 5,  red: 4,   mira2: 2,   mira4: 0,   awm: 0,  olha: 10, botao: -2 } },
+        precisao:   { name: "Precisão",   mod: { geral: -12,red: -10, mira2: -12, mira4: -12, awm: -8, olha: -6, botao: 6 } }
+      };
+
+      var DEVICES = {
+        "android-fraco": { name: "Android fraco", mod: { geral: -4, red: -4, mira2: -4, mira4: -4, awm: -2, olha: -4, botao: 2 }, dpiCap: 720 },
+        "android-forte": { name: "Android forte", mod: { geral: 0, red: 0, mira2: 0, mira4: 0, awm: 0, olha: 0, botao: 0 }, dpiCap: 960 },
+        "iphone":        { name: "iPhone",        mod: { geral: 4, red: 4, mira2: 3, mira4: 3, awm: 2, olha: 4, botao: -2 }, dpiCap: 0 }
+      };
+
+      var PRESETS = [
+        { mode: "apostado", name: "Apostado 1v4 — Lenda", desc: "A clássica dos X1 valendo: virada rápida e capa grudado.",
+          v: { geral: 198, red: 190, mira2: 182, mira4: 168, awm: 115, olha: 184 }, dpi: 900, botao: 46 },
+        { mode: "ranqueada", name: "Ranqueada — Mestre", desc: "Equilíbrio pra subir de elo sem perder o controle de longe.",
+          v: { geral: 182, red: 176, mira2: 166, mira4: 150, awm: 102, olha: 162 }, dpi: 760, botao: 54 },
+        { mode: "cs", name: "CS Ranqueado — Rush", desc: "Pra rushar round a round e checar canto com a olhadinha.",
+          v: { geral: 192, red: 186, mira2: 176, mira4: 160, awm: 108, olha: 178 }, dpi: 840, botao: 50 },
+        { mode: "ump", name: "UMP — Spray Capa", desc: "Tudo alto pra UMP subir o spray direto pra cabeça.",
+          v: { geral: 200, red: 196, mira2: 188, mira4: 172, awm: 120, olha: 190 }, dpi: 920, botao: 44 },
+        { mode: "desert", name: "Desert Eagle — Um Tiro", desc: "Drag curto e certeiro: pescoço, puxou, capa.",
+          v: { geral: 194, red: 188, mira2: 178, mira4: 162, awm: 112, olha: 180 }, dpi: 860, botao: 43 },
+        { mode: "doze", name: "Doze — Um Tiro Só", desc: "M1887 de perto: puxou, grudou, capa.",
+          v: { geral: 196, red: 192, mira2: 184, mira4: 168, awm: 118, olha: 188 }, dpi: 900, botao: 45 },
+        { mode: "capa", name: "Só Capa — Extrema", desc: "Sensibilidade no talo pra quem vive de headshot.",
+          v: { geral: 200, red: 200, mira2: 192, mira4: 178, awm: 128, olha: 196 }, dpi: 960, botao: 42 }
+      ];
+
+      var DIAG = [
+        { id: "passa", title: "A mira passa da cabeça", fix: "Diminui Geral, Red Dot e Mira 2x.",
+          apply: { geral: -6, red: -6, mira2: -4 },
+          msg: "Baixei a Geral, a Red Dot e a Mira 2x. Teste o drag de novo: agora ele deve parar na cabeça sem passar." },
+        { id: "naosobe", title: "Não sobe pro capa", fix: "Aumenta Geral e Red Dot, diminui o botão.",
+          apply: { geral: 7, red: 7, botao: -3 },
+          msg: "Aumentei a Geral e a Red Dot e deixei o botão de atirar menor. O drag vai subir bem mais fácil agora." },
+        { id: "trepida", title: "A mira trepida muito", fix: "Diminui Red Dot, Mira 2x e Mira 4x.",
+          apply: { geral: -4, red: -8, mira2: -8, mira4: -8 },
+          msg: "Reduzi as miras pra dar estabilidade. O spray fica mais firme, principalmente de longe." },
+        { id: "lenta", title: "Lenta pra virar e rushar", fix: "Aumenta Geral e Olhadinha.",
+          apply: { geral: 6, olha: 10 },
+          msg: "Aumentei a Geral e a Olhadinha. Você vai virar a câmera e checar os cantos bem mais rápido." }
+      ];
+
+      /* ================= estado ================= */
+      var state = {
+        mode: "apostado",
+        style: "capa",
+        device: "android-forte",
+        current: null,      // {geral, red, mira2, mira4, awm, olha, dpi, botao}
+        favorites: []
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, Math.round(v))); }
+      function rand(min, max) { return Math.round(min + Math.random() * (max - min)); }
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+
+      /* ================= seletores ================= */
+      function buildModes() {
+        var box = $("modes");
+        box.innerHTML = "";
+        Object.keys(MODES).forEach(function (key) {
+          var m = MODES[key];
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "mode";
+          b.setAttribute("aria-pressed", state.mode === key ? "true" : "false");
+          b.innerHTML = ICONS[m.icon] +
+            '<span class="m-name">' + m.name + "</span>" +
+            '<span class="m-desc">' + m.desc + "</span>";
+          b.addEventListener("click", function () {
+            state.mode = key;
+            buildModes();
+            generate(false);
+          });
+          box.appendChild(b);
+        });
+      }
+
+      function buildSeg(boxId, data, stateKey, onChange) {
+        var box = $(boxId);
+        box.innerHTML = "";
+        Object.keys(data).forEach(function (key) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = data[key].name;
+          b.setAttribute("aria-pressed", state[stateKey] === key ? "true" : "false");
+          b.addEventListener("click", function () {
+            state[stateKey] = key;
+            buildSeg(boxId, data, stateKey, onChange);
+            if (onChange) onChange();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      /* ================= gerador ================= */
+      function generate(animate) {
+        var mode = MODES[state.mode];
+        var styleMod = STYLES[state.style].mod;
+        var device = DEVICES[state.device];
+        var userDpi = parseInt($("dpiInput").value, 10);
+        // DPI alto pede sensi menor; DPI baixo pede sensi maior.
+        var dpiComp = state.device === "iphone" ? 0 : clamp((700 - userDpi) / 45, -7, 7);
+
+        var next = {};
+        FIELDS.forEach(function (f) {
+          var r = mode.ranges[f.key];
+          var v = rand(r[0], r[1]) + (styleMod[f.key] || 0) + (device.mod[f.key] || 0) + dpiComp;
+          next[f.key] = clamp(v, 0, 200);
+        });
+
+        if (state.device === "iphone") {
+          next.dpi = null;
+        } else {
+          var dpi = rand(mode.dpi[0], mode.dpi[1]);
+          // mistura a faixa do modo com o DPI que o jogador já usa
+          dpi = Math.round(dpi * 0.45 + userDpi * 0.55);
+          next.dpi = clamp(dpi, 400, Math.min(960, device.dpiCap));
+        }
+        next.botao = clamp(rand(mode.botao[0], mode.botao[1]) + (styleMod.botao || 0) + (device.mod.botao || 0), 30, 80);
+
+        state.current = next;
+        renderResult(animate);
+      }
+
+      function paintRange(input) {
+        var min = parseFloat(input.min), max = parseFloat(input.max), val = parseFloat(input.value);
+        var pct = ((val - min) / (max - min)) * 100;
+        input.style.setProperty("--fill", pct + "%");
+      }
+
+      function renderResult(animate) {
+        var mode = MODES[state.mode];
+        $("resultTag").textContent = mode.name + " · " + STYLES[state.style].name;
+        $("modeTip").innerHTML = mode.tip;
+
+        var box = $("fields");
+        box.innerHTML = "";
+        FIELDS.forEach(function (f) {
+          var wrap = document.createElement("div");
+          wrap.className = "field";
+
+          var top = document.createElement("div");
+          top.className = "field-top";
+          top.innerHTML = '<div><div class="f-name">' + f.name + '</div><div class="f-desc">' + f.desc + "</div></div>";
+          var val = document.createElement("div");
+          val.className = "f-val";
+          val.textContent = state.current[f.key];
+          top.appendChild(val);
+
+          var ctl = document.createElement("div");
+          ctl.className = "field-ctl";
+
+          var minus = document.createElement("button");
+          minus.type = "button"; minus.className = "step"; minus.textContent = "−";
+          minus.setAttribute("aria-label", "Diminuir " + f.name);
+
+          var input = document.createElement("input");
+          input.type = "range"; input.min = "0"; input.max = "200"; input.step = "1";
+          input.value = state.current[f.key];
+          input.setAttribute("aria-label", "Sensibilidade " + f.name);
+          paintRange(input);
+
+          var plus = document.createElement("button");
+          plus.type = "button"; plus.className = "step"; plus.textContent = "+";
+          plus.setAttribute("aria-label", "Aumentar " + f.name);
+
+          function setVal(v) {
+            state.current[f.key] = clamp(v, 0, 200);
+            input.value = state.current[f.key];
+            val.textContent = state.current[f.key];
+            paintRange(input);
+            renderMeters();
+          }
+          input.addEventListener("input", function () { setVal(parseInt(input.value, 10)); });
+          minus.addEventListener("click", function () { setVal(state.current[f.key] - 1); });
+          plus.addEventListener("click", function () { setVal(state.current[f.key] + 1); });
+
+          ctl.appendChild(minus); ctl.appendChild(input); ctl.appendChild(plus);
+          wrap.appendChild(top); wrap.appendChild(ctl);
+          box.appendChild(wrap);
+
+          if (animate && !reduceMotion) {
+            var target = state.current[f.key];
+            var start = performance.now();
+            var from = rand(40, 160);
+            (function tick(now) {
+              var p = Math.min(1, (now - start) / 550);
+              var shown = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+              val.textContent = shown;
+              if (p < 1) requestAnimationFrame(tick);
+              else val.textContent = target;
+            })(start);
+          }
+        });
+
+        renderExtras();
+        renderMeters();
+      }
+
+      function renderExtras() {
+        var c = state.current;
+        var dpiVal = c.dpi === null ? "Não usa" : c.dpi;
+        var dpiSub = c.dpi === null ? "iPhone não tem DPI" : "DPI recomendado";
+        $("extras").innerHTML =
+          '<div class="extra"><div class="e-name">DPI</div><div class="e-val">' + dpiVal + '</div><div class="e-sub">' + dpiSub + "</div></div>" +
+          '<div class="extra"><div class="e-name">Botão de atirar</div><div class="e-val">' + c.botao + '%</div><div class="e-sub">Tamanho no HUD</div></div>' +
+          '<div class="extra"><div class="e-name">Aparelho</div><div class="e-val" style="font-size:1.25rem;padding-top:6px">' + DEVICES[state.device].name + '</div><div class="e-sub">' + STYLES[state.style].name + "</div></div>";
+      }
+
+      function renderMeters() {
+        var c = state.current;
+        if (!c) return;
+        var capa = clamp(((c.geral + c.red) / 2 - 90) / 110 * 100, 5, 100);
+        var velocidade = clamp(((c.olha + c.geral) / 2 - 80) / 120 * 100, 5, 100);
+        var controle = clamp(115 - (c.geral - 120) * 0.85 - Math.max(0, c.red - 180) * 0.4, 5, 100);
+        var data = [
+          ["Facilidade de capa", capa],
+          ["Velocidade de virada", velocidade],
+          ["Controle do spray", controle]
+        ];
+        $("meters").innerHTML = data.map(function (d) {
+          return '<div class="meter"><div class="m-top"><span>' + d[0] + "</span><span>" + d[1] + '%</span></div>' +
+            '<div class="bar"><i style="width:' + d[1] + '%"></i></div></div>';
+        }).join("");
+      }
+
+      /* ================= copiar ================= */
+      function sensiText(snap) {
+        var lines = [
+          "SENSI FF 2026 — " + snap.modeName + " (" + snap.styleName + ")",
+          "Geral: " + snap.v.geral,
+          "Red Dot: " + snap.v.red,
+          "Mira 2x: " + snap.v.mira2,
+          "Mira 4x: " + snap.v.mira4,
+          "Mira Sniper: " + snap.v.awm,
+          "Olhadinha: " + snap.v.olha,
+          "DPI: " + (snap.v.dpi === null ? "não usa (iPhone)" : snap.v.dpi),
+          "Botão de atirar: " + snap.v.botao + "%"
+        ];
+        return lines.join("\n");
+      }
+
+      function currentSnapshot() {
+        return {
+          modeName: MODES[state.mode].name,
+          styleName: STYLES[state.style].name,
+          v: JSON.parse(JSON.stringify(state.current))
+        };
+      }
+
+      function copyText(text, okMsg) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); toast(okMsg); }
+          catch (e) { toast("Não consegui copiar. Anote os valores da tela."); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      /* ================= presets ================= */
+      function buildPresets() {
+        var box = $("presets");
+        box.innerHTML = "";
+        PRESETS.forEach(function (p) {
+          var card = document.createElement("article");
+          card.className = "preset";
+          var rows = FIELDS.map(function (f) {
+            return "<dt>" + f.name + "</dt><dd>" + p.v[f.key] + "</dd>";
+          }).join("");
+          rows += "<dt>DPI</dt><dd>" + p.dpi + "</dd><dt>Botão de atirar</dt><dd>" + p.botao + "%</dd>";
+          card.innerHTML = "<h3>" + p.name + '</h3><p class="p-desc">' + p.desc + "</p><dl>" + rows + "</dl>";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn primary";
+          btn.textContent = "Usar essa sensi";
+          btn.addEventListener("click", function () {
+            state.mode = p.mode;
+            state.current = {
+              geral: p.v.geral, red: p.v.red, mira2: p.v.mira2,
+              mira4: p.v.mira4, awm: p.v.awm, olha: p.v.olha,
+              dpi: state.device === "iphone" ? null : p.dpi,
+              botao: p.botao
+            };
+            buildModes();
+            renderResult(true);
+            document.getElementById("gerador").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+            toast("Sensi “" + p.name + "” carregada no gerador.");
+          });
+          card.appendChild(btn);
+          box.appendChild(card);
+        });
+      }
+
+      /* ================= ajuste fino ================= */
+      function buildDiag() {
+        var box = $("diag");
+        box.innerHTML = "";
+        DIAG.forEach(function (d) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = '<span class="d-title">' + d.title + '</span><span class="d-fix">' + d.fix + "</span>";
+          b.addEventListener("click", function () {
+            Object.keys(d.apply).forEach(function (k) {
+              if (k === "botao") state.current.botao = clamp(state.current.botao + d.apply[k], 30, 80);
+              else state.current[k] = clamp(state.current[k] + d.apply[k], 0, 200);
+            });
+            renderResult(false);
+            var msg = $("diagMsg");
+            msg.textContent = d.msg;
+            msg.classList.add("show");
+            toast("Ajuste aplicado na sua sensi.");
+          });
+          box.appendChild(b);
+        });
+      }
+
+      /* ================= favoritas ================= */
+      function renderFavorites() {
+        var box = $("favList");
+        box.innerHTML = "";
+        if (!state.favorites.length) {
+          box.innerHTML = '<p class="empty">Nenhuma sensi salva ainda. Gere uma sensi que você curtiu e toque em “Salvar favorita” no gerador.</p>';
+          return;
+        }
+        state.favorites.forEach(function (fav, i) {
+          var row = document.createElement("div");
+          row.className = "fav";
+          var vals = "Geral " + fav.v.geral + " · Red Dot " + fav.v.red + " · 2x " + fav.v.mira2 +
+            " · 4x " + fav.v.mira4 + " · Sniper " + fav.v.awm + " · Olhadinha " + fav.v.olha +
+            " · DPI " + (fav.v.dpi === null ? "—" : fav.v.dpi) + " · Botão " + fav.v.botao + "%";
+          row.innerHTML = '<div class="fav-main"><div class="fav-name">' + fav.modeName + " · " + fav.styleName +
+            '</div><div class="fav-vals">' + vals + "</div></div>";
+
+          var load = document.createElement("button");
+          load.type = "button"; load.className = "btn primary"; load.textContent = "Usar";
+          load.addEventListener("click", function () {
+            state.current = JSON.parse(JSON.stringify(fav.v));
+            renderResult(true);
+            document.getElementById("gerador").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+            toast("Sensi favorita carregada.");
+          });
+
+          var copy = document.createElement("button");
+          copy.type = "button"; copy.className = "btn"; copy.textContent = "Copiar";
+          copy.addEventListener("click", function () {
+            copyText(sensiText(fav), "Sensi favorita copiada.");
+          });
+
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "btn"; del.textContent = "Apagar";
+          del.setAttribute("aria-label", "Apagar sensi favorita " + fav.modeName);
+          del.addEventListener("click", function () {
+            state.favorites.splice(i, 1);
+            renderFavorites();
+            toast("Favorita apagada.");
+          });
+
+          row.appendChild(load); row.appendChild(copy); row.appendChild(del);
+          box.appendChild(row);
+        });
+      }
+
+      /* ================= treino de capa ================= */
+      var train = { running: false, hits: 0, misses: 0, start: 0, timer: null, best: null, target: null };
+      var TRAIN_TOTAL = 20;
+
+      function fmtTime(ms) {
+        return (ms / 1000).toFixed(1).replace(".", ",") + "s";
+      }
+
+      function updateTrainStats() {
+        $("tHits").textContent = train.hits + "/" + TRAIN_TOTAL;
+        $("tMiss").textContent = train.misses;
+        $("tBest").textContent = train.best === null ? "—" : fmtTime(train.best);
+        if (!train.running && train.hits === 0) $("tTime").textContent = "0,0s";
+      }
+
+      function placeTarget() {
+        var arena = $("arena");
+        var size = Math.max(42, 62 - train.hits); // diminui conforme acerta
+        if (!train.target) {
+          train.target = document.createElement("button");
+          train.target.type = "button";
+          train.target.className = "target";
+          train.target.setAttribute("aria-label", "Alvo");
+          train.target.addEventListener("pointerdown", function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            hitTarget();
+          });
+          arena.appendChild(train.target);
+        }
+        var w = arena.clientWidth, h = arena.clientHeight;
+        var pad = size / 2 + 6;
+        var x = pad + Math.random() * Math.max(10, w - pad * 2);
+        var y = pad + Math.random() * Math.max(10, h - pad * 2);
+        train.target.style.width = size + "px";
+        train.target.style.height = size + "px";
+        train.target.style.left = x + "px";
+        train.target.style.top = y + "px";
+        train.target.style.display = "block";
+      }
+
+      function startTrain() {
+        train.running = true;
+        train.hits = 0;
+        train.misses = 0;
+        train.start = performance.now();
+        $("arenaOverlay").hidden = true;
+        updateTrainStats();
+        clearInterval(train.timer);
+        train.timer = setInterval(function () {
+          $("tTime").textContent = fmtTime(performance.now() - train.start);
+        }, 100);
+        placeTarget();
+      }
+
+      function hitTarget() {
+        if (!train.running) return;
+        train.hits++;
+        updateTrainStats();
+        if (train.hits >= TRAIN_TOTAL) {
+          finishTrain();
+        } else {
+          placeTarget();
+        }
+      }
+
+      function finishTrain() {
+        train.running = false;
+        clearInterval(train.timer);
+        var total = performance.now() - train.start;
+        $("tTime").textContent = fmtTime(total);
+        if (train.target) train.target.style.display = "none";
+        var isRecord = train.best === null || total < train.best;
+        if (isRecord) train.best = total;
+        updateTrainStats();
+
+        var per = total / TRAIN_TOTAL;
+        var rank;
+        if (per < 550) rank = "Lenda do capa";
+        else if (per < 750) rank = "Mestre";
+        else if (per < 1000) rank = "Diamante";
+        else if (per < 1400) rank = "Platina";
+        else rank = "Continue treinando";
+
+        $("overlayTitle").textContent = rank + "!";
+        $("overlayText").textContent =
+          "20 alvos em " + fmtTime(total) + " (" + Math.round(per) + " ms por alvo), com " +
+          train.misses + (train.misses === 1 ? " erro" : " erros") + "." +
+          (isRecord ? " Novo recorde da sessão!" : " Seu recorde é " + fmtTime(train.best) + ".");
+        $("startTrainBtn").textContent = "Treinar de novo";
+        $("arenaOverlay").hidden = false;
+      }
+
+      /* ================= ligações ================= */
+      function syncDpi() {
+        var input = $("dpiInput");
+        $("dpiOutput").textContent = state.device === "iphone" ? "—" : input.value;
+        input.disabled = state.device === "iphone";
+        paintRange(input);
+      }
+
+      function init() {
+        buildModes();
+        buildSeg("styles", STYLES, "style", function () { generate(false); });
+        buildSeg("devices", DEVICES, "device", function () { syncDpi(); generate(false); });
+        buildPresets();
+        buildDiag();
+        renderFavorites();
+        syncDpi();
+        generate(true);
+        updateTrainStats();
+
+        $("dpiInput").addEventListener("input", function () {
+          $("dpiOutput").textContent = this.value;
+          paintRange(this);
+        });
+        $("dpiInput").addEventListener("change", function () { generate(false); });
+
+        $("generateBtn").addEventListener("click", function () {
+          generate(true);
+          toast("Nova sensi de " + MODES[state.mode].name + " gerada.");
+        });
+        $("againBtn").addEventListener("click", function () {
+          generate(true);
+          toast("Outra sensi gerada. Testa essa!");
+        });
+        $("copyBtn").addEventListener("click", function () {
+          copyText(sensiText(currentSnapshot()), "Sensi copiada. Cola onde quiser!");
+        });
+        $("favBtn").addEventListener("click", function () {
+          state.favorites.unshift(currentSnapshot());
+          renderFavorites();
+          toast("Sensi salva nas favoritas.");
+        });
+
+        $("startTrainBtn").addEventListener("click", startTrain);
+        $("arena").addEventListener("pointerdown", function () {
+          if (!train.running) return;
+          train.misses++;
+          updateTrainStats();
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
